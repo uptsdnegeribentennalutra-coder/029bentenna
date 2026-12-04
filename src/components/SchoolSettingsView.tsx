@@ -1,6 +1,8 @@
-import { Download, RotateCcw, Save, Upload } from 'lucide-react';
+import { Download, ImagePlus, RotateCcw, Save, Trash2, Upload } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import type { SchoolProfile, ViolenceReport } from '../types/report';
+import { processLogoFileToDataUrl } from '../utils/logoHelper';
+import { SchoolLetterhead } from './SchoolLetterhead';
 
 interface SchoolSettingsViewProps {
   profile: SchoolProfile;
@@ -18,8 +20,37 @@ export function SchoolSettingsView({
   onResetDemoData,
 }: SchoolSettingsViewProps) {
   const [form, setForm] = useState<SchoolProfile>(profile);
+  const [logoError, setLogoError] = useState<string>('');
   const [importMessage, setImportMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const leftLogoInputRef = useRef<HTMLInputElement>(null);
+  const rightLogoInputRef = useRef<HTMLInputElement>(null);
+
+  const handleLogoUpload = async (
+    slot: 'leftLogoDataUrl' | 'rightLogoDataUrl',
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setLogoError('');
+      const dataUrl = await processLogoFileToDataUrl(file);
+      const next = { ...form, [slot]: dataUrl };
+      setForm(next);
+      onSaveProfile(next);
+    } catch (err) {
+      setLogoError(err instanceof Error ? err.message : 'Gagal memproses berkas logo.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const handleRemoveLogo = (slot: 'leftLogoDataUrl' | 'rightLogoDataUrl') => {
+    setLogoError('');
+    const next = { ...form, [slot]: '' };
+    setForm(next);
+    onSaveProfile(next);
+  };
 
   const updateField = <K extends keyof SchoolProfile>(key: K, value: SchoolProfile[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -313,6 +344,126 @@ export function SchoolSettingsView({
                 onChange={(e) => updateField('tppkDecreeNumber', e.target.value)}
                 className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-blue-600 focus:outline-none"
               />
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+          <div>
+            <h2 className="font-display text-base font-semibold text-slate-900">
+              Logo Kop Surat Resmi
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Unggah logo instansi/daerah di kiri dan/atau logo sekolah di kanan. Logo otomatis disesuaikan ukurannya dan muncul pada dokumen cetak A4.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="border border-slate-200 rounded-lg p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-medium text-slate-800">Logo Kiri (Pemda / Dinas)</span>
+                {form.leftLogoDataUrl && (
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveLogo('leftLogoDataUrl')}
+                    aria-label="Hapus logo kiri"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:text-red-700"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Hapus</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="h-16 w-16 shrink-0 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden">
+                  {form.leftLogoDataUrl ? (
+                    <img
+                      src={form.leftLogoDataUrl}
+                      alt="Pratinjau logo kiri"
+                      className="h-14 w-14 object-contain"
+                    />
+                  ) : (
+                    <ImagePlus className="h-5 w-5 text-slate-400" aria-hidden="true" />
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                    <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{form.leftLogoDataUrl ? 'Ganti Logo Kiri' : 'Unggah Logo Kiri'}</span>
+                    <input
+                      ref={leftLogoInputRef}
+                      id="left-logo-upload"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                      onChange={(e) => handleLogoUpload('leftLogoDataUrl', e)}
+                      className="sr-only"
+                    />
+                  </label>
+                  <p className="text-[11px] text-slate-500">PNG transparan, JPG, atau SVG (maks. 5 MB)</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border border-slate-200 rounded-lg p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-medium text-slate-800">Logo Kanan (Sekolah — Opsional)</span>
+                {form.rightLogoDataUrl && (
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveLogo('rightLogoDataUrl')}
+                    aria-label="Hapus logo kanan"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-red-600 hover:text-red-700"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Hapus</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="h-16 w-16 shrink-0 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden">
+                  {form.rightLogoDataUrl ? (
+                    <img
+                      src={form.rightLogoDataUrl}
+                      alt="Pratinjau logo kanan"
+                      className="h-14 w-14 object-contain"
+                    />
+                  ) : (
+                    <ImagePlus className="h-5 w-5 text-slate-400" aria-hidden="true" />
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
+                    <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{form.rightLogoDataUrl ? 'Ganti Logo Kanan' : 'Unggah Logo Kanan'}</span>
+                    <input
+                      ref={rightLogoInputRef}
+                      id="right-logo-upload"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                      onChange={(e) => handleLogoUpload('rightLogoDataUrl', e)}
+                      className="sr-only"
+                    />
+                  </label>
+                  <p className="text-[11px] text-slate-500">PNG transparan, JPG, atau SVG (maks. 5 MB)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {logoError && (
+            <p role="alert" className="text-xs font-medium text-red-600">
+              {logoError}
+            </p>
+          )}
+
+          <div className="pt-2 space-y-2">
+            <p className="text-xs font-medium text-slate-600">Pratinjau Kop Surat pada Dokumen:</p>
+            <div className="border border-slate-200 rounded-lg bg-white p-5">
+              <SchoolLetterhead profile={form} />
             </div>
           </div>
         </section>

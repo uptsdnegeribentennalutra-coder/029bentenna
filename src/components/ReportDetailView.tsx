@@ -16,6 +16,7 @@ import {
   formatIndonesianDate,
 } from '../utils/reportLogic';
 import { SeverityText, StatusText } from './StatusText';
+import { SchoolLetterhead } from './SchoolLetterhead';
 
 interface ReportDetailViewProps {
   report: ViolenceReport;
@@ -438,24 +439,7 @@ export function ReportDetailView({
       {activeTab === 'document' && (
         <div className="print-only-container mx-auto max-w-[210mm] bg-white border border-slate-300 shadow-sm rounded-sm p-8 sm:p-12 text-slate-900">
           {/* Kop Sekolah */}
-          <div className="border-b-4 border-double border-slate-900 pb-4 mb-6 text-center space-y-1">
-            <p className="text-xs font-semibold tracking-wider uppercase text-slate-700">
-              {schoolProfile.educationOffice}
-            </p>
-            <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight uppercase text-slate-950">
-              {schoolProfile.schoolName}
-            </h2>
-            <p className="text-xs text-slate-700">
-              TIM PENCEGAHAN DAN PENANGANAN KEKERASAN (TPPK) · SK No. {schoolProfile.tppkDecreeNumber}
-            </p>
-            <p className="text-xs text-slate-600">
-              {schoolProfile.address}, {schoolProfile.district}, {schoolProfile.regency},{' '}
-              {schoolProfile.province} · NPSN {schoolProfile.npsn}
-            </p>
-            <p className="text-xs text-slate-600">
-              Telp: {schoolProfile.phone} · Email: {schoolProfile.email}
-            </p>
-          </div>
+          <SchoolLetterhead profile={schoolProfile} />
 
           {/* Judul Dokumen */}
           <div className="text-center space-y-1 mb-6">

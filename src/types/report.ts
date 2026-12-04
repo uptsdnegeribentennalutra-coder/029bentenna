@@ -85,6 +85,8 @@ export interface SchoolProfile {
   tppkChairNip: string;
   tppkSecretaryName: string;
   tppkDecreeNumber: string;
+  leftLogoDataUrl?: string;
+  rightLogoDataUrl?: string;
 }
 
 export type AppView = 'overview' | 'reports' | 'create' | 'detail' | 'settings';

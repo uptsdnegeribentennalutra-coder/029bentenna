@@ -17,6 +17,8 @@ export const DEFAULT_SCHOOL_PROFILE: SchoolProfile = {
   tppkChairNip: '19840615 201001 2 019',
   tppkSecretaryName: 'Andi Muh. Akbar, S.Pd.',
   tppkDecreeNumber: 'SK/TPPK/042/VIII/2026',
+  leftLogoDataUrl: '',
+  rightLogoDataUrl: '',
 };
 
 export const SEED_REPORTS: ViolenceReport[] = [
