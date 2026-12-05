@@ -8,6 +8,7 @@ export const DEFAULT_SCHOOL_PROFILE: SchoolProfile = {
   district: 'Kec. Baebunta',
   regency: 'Kab. Luwu Utara',
   province: 'Prov.Sulawesi Selatan',
+  regionalGovernment: 'Pemerintah Kabupaten Luwu Utara',
   educationOffice: 'Dinas Pendidikan dan Kebudayaan',
   phone: '085138383029',
   email: 'uptsdnegeribentennalutra@gmail.com',
@@ -33,7 +34,7 @@ export const SEED_REPORTS: ViolenceReport[] = [
     incidentTime: '10:15',
     reportedDate: '2026-12-01',
     location: 'Kantin & Selasar Kelas V',
-    reporterName: 'Rahmawati, S.Pd.',
+    reporterName: 'A. Nila Engkasari, S.Pd.',
     reporterRole: 'Wali Kelas V-A',
     isAnonymousReporter: false,
     chronology:

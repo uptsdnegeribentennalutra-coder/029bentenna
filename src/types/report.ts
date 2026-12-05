@@ -76,6 +76,7 @@ export interface SchoolProfile {
   district: string;
   regency: string;
   province: string;
+  regionalGovernment?: string;
   educationOffice: string;
   phone: string;
   email: string;

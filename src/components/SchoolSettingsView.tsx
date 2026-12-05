@@ -168,9 +168,23 @@ export function SchoolSettingsView({
               </div>
             </div>
 
-            <div className="md:col-span-2 space-y-1.5">
+            <div className="space-y-1.5">
+              <label htmlFor="regional-government" className="block text-sm font-medium text-slate-800">
+                Pemerintah Daerah (Baris 1 Kop Surat)
+              </label>
+              <input
+                id="regional-government"
+                type="text"
+                value={form.regionalGovernment ?? ''}
+                onChange={(e) => updateField('regionalGovernment', e.target.value)}
+                placeholder="Contoh: Pemerintah Kabupaten Luwu Utara"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
               <label htmlFor="education-office" className="block text-sm font-medium text-slate-800">
-                Instansi Pembina / Dinas Pendidikan (Baris Atas Kop Surat)
+                Dinas Pendidikan (Baris 2 Kop Surat)
               </label>
               <input
                 id="education-office"

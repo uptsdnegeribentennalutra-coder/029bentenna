@@ -449,6 +449,9 @@ export function ReportDetailView({
             <p className="font-mono text-xs font-medium text-slate-800 tabular-nums">
               Nomor Registrasi: {report.reportNumber}
             </p>
+            <p className="text-[11px] text-slate-600">
+              Tim Pencegahan dan Penanganan Kekerasan (TPPK) · SK No. {schoolProfile.tppkDecreeNumber}
+            </p>
           </div>
 
           {/* I. Identitas Kasus */}
