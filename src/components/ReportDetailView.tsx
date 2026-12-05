@@ -631,7 +631,7 @@ export function ReportDetailView({
           <div className="mt-8 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1">
               <Shield className="h-3 w-3" aria-hidden="true" />
-              <span>Dokumen ini bersifat rahasia untuk perlindungan peserta didik dan warga sekolah.</span>
+              <span>Dokumen ini bersifat rahasia untuk perlindungan murid dan warga sekolah.</span>
             </span>
             <span className="font-mono tabular-nums">{report.reportNumber}</span>
           </div>

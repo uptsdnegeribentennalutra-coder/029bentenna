@@ -84,7 +84,7 @@ export const SEED_REPORTS: ViolenceReport[] = [
       {
         id: 'tl-1',
         date: '2026-12-01',
-        actor: 'Rahmawati, S.Pd. (Ketua TPPK)',
+        actor: 'Rosnali, S.Pd. (Ketua TPPK)',
         action: 'Penerimaan & Perlindungan Awal',
         note: 'Pengaduan dicatat resmi dan korban ditempatkan pada pendampingan wali kelas.',
       },
